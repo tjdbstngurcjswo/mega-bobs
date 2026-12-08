@@ -2,6 +2,7 @@ import { unstable_cache } from 'next/cache';
 
 import getMenu from '@/api/getMenu';
 import { MENU_CATEGORIES, MenuCategoryLabel } from '@/constants/menu';
+import { SERVICE_END_NOTICE } from '@/constants/serviceEnd';
 import { SITE_NAME } from '@/constants/site';
 import {
   CommandKeyword,
@@ -66,5 +67,10 @@ export const toSlackFormat = (
     return [`*${label}*`, ...lines].join('\n');
   }).join('\n\n');
 
-  return sections ? [header, sections].join('\n\n') : header;
+  const notice = [
+    `📢 *${SERVICE_END_NOTICE.title}*`,
+    ...SERVICE_END_NOTICE.body,
+  ].join('\n');
+
+  return [header, sections, notice].filter(Boolean).join('\n\n');
 };

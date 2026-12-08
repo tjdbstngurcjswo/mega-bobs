@@ -10,6 +10,7 @@ import BeaconProvider from '@/components/@shared/providers/BeaconProvider';
 import ThemeProvider from '@/components/@shared/providers/ThemeProvider';
 import ToasterProvider from '@/components/@shared/providers/ToasterProvider';
 import RenewalFeedbackPopup from '@/components/feedback/RenewalFeedbackPopup/RenewalFeedbackPopup';
+import ServiceEndPopup from '@/components/notice/ServiceEndPopup';
 import { SITE_NAME } from '@/constants/site';
 import { isProd, SITE_URL } from '@/utils/env';
 import { SITE_DESC } from '@/utils/jsonLd';
@@ -134,6 +135,7 @@ export default async function RootLayout({
           <ConsoleArt />
           {children}
           <ToasterProvider />
+          <ServiceEndPopup />
           {isKorea && (
             <RenewalFeedbackPopup
               version={process.env.NEXT_PUBLIC_APP_VERSION ?? 'unknown'}
